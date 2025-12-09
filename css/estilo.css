@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600&display=swap");
+
+* {
+  font-family: Mulish, sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #e2e8f0;
+  color: #404040;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+h1 {
+    margin: 32px 0;
+
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    outline-color: #cbd5e1;
+    color: #475569;
+    transition: 0.3s;
+    opacity: 0.5;
+}
+
+button:is(:active, :hover) {
+    opacity: 1;
+}
+
+.container{
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+.colunas{
+    display: flex;
+    gap: 24px;
+}
+
+.coluna{
+    flex:1;
+    display: grid;
+    grid-template-rows: 48px 1fr;
+    gap: 8px;
+}
+
+.coluna-titulo{
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+.coluna-titulo h3{
+    text-transform: uppercase;
+    font-size: 16px;
+}
+
+.coluna-titulo h3::after{
+    content: attr(contador-tarefas);
+    background: lightblue;
+    margin-left: 4px;
+    border-radius: 4px;
+    padding: 0 4px;
+}
+
+.coluna-titulo button{
+    margin-left: auto;
+    font-size: 32px;
+
+}
+
+.tarefas{
+    min-height: 48px;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+}
+
+.tarefas > *{
+    background: #fff;
+    padding: 14px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    min-height: 48px;
+}
+
+.tarefa{
+    cursor: move;
+    transition: 0.3s;
+}
+
+.tarefa.dragging{
+    cursor: default;
+    box-shadow: none;
+    background: #cbd5e1;
+    opacity: 0.5;
+}
+
+.tarefa.dragging *{
+    visibility: hidden;
+}
+
+.tarefa:not(.dragging):hover{
+    background: #f6f6f6;
+}
+
+.tarefa menu{
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.task button {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+}
+
+.tarefa-input{
+    outline: none;
+    overflow-wrap: anywhere;
+    padding-left: 40px;
+}
+
+.tarefa-input::before{
+    content: "\F392";
+    font-family: 'bootstrap-icons';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+}
+
+.tarefa-input:empty::after{
+    content: attr(data-placeholder);
+    opacity: 0.5;
+}
+
+
+.tarefa[data-priority="alta"] {
+    border-left: 5px solid #ef4444; 
+}
+
+.tarefa[data-priority="media"] {
+    border-left: 5px solid #f97316; 
+}
+
+.tarefa[data-priority="baixa"] {
+    border-left: 5px solid #22c55e; 
+}
+
+.tarefa:not(.dragging):hover {
+    background: #f6f6f6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tarefa {
+    cursor: move;
+    transition: 0.3s;
+    padding-left: 10px; 
+}
+
+.tarefas > * {
+    padding: 14px; 
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+    min-height: 48px;
+    
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Lista de Tarefas</h1>
+    </div>
+
+    <div class="container colunas">
+        <div class="coluna">
+            <div class="coluna-titulo">
+                <h3 contador-tarefas="0">A Fazer</h3>
+                <button adicionar-tarefa><i class="bi bi-plus"></i></button>
+            </div>  
+            <div class="tarefas" data-status="to-do">
+                </div>   
+        </div>
+        <div class="coluna">
+            <div class="coluna-titulo">
+                <h3 contador-tarefas="0">Em Progresso</h3>
+                <button adicionar-tarefa><i class="bi bi-plus"></i></button> 
+            </div>  
+            <div class="tarefas" data-status="in-progress">
+                </div>          
+        </div>
+        <div class="coluna">
+            <div class="coluna-titulo">
+                <h3 contador-tarefas="0">Concluido</h3>
+                <button adicionar-tarefa><i class="bi bi-plus"></i></button> 
+            </div>  
+            <div class="tarefas" data-status="done">
+                </div>          
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
